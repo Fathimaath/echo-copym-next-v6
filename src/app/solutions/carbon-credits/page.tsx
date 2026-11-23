@@ -206,12 +206,12 @@ const WHO_ITS_FOR_CARDS = [
 
 const RELATED_READING_ITEMS = [
   {
-    type: 'blog',
-    title: 'Carbon Credits & Blockchain Guide',
+    type: 'solution',
+    title: 'Real Estate Tokenization',
     description:
-      'An in-depth exploration of how blockchain technology enhances traceability and mitigates double-counting in carbon markets.',
-    href: '/blog/education/carbon-credits-blockchain-guide/',
-    category: 'Educational Article',
+      'SPV ownership records, investor eligibility checks, distributions and reporting on compliance-aware infrastructure.',
+    href: '/solutions/real-estate/',
+    category: 'Asset Solution',
   },
   {
     type: 'glossary',
@@ -223,10 +223,10 @@ const RELATED_READING_ITEMS = [
   },
   {
     type: 'glossary',
-    title: 'Tokenization',
+    title: 'Asset Tokenization',
     description:
-      'The process of creating digital tokens that represent verified real-world assets on a distributed ledger.',
-    href: '/glossary/tokenization/',
+      'The process of converting real-world assets into digital tokens on a blockchain.',
+    href: '/glossary/asset-tokenization/',
     category: 'Glossary Term',
   },
 ];

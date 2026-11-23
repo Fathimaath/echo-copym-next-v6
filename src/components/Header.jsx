@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
 import Link from "next/link";
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Layers, 
@@ -68,6 +69,12 @@ const NAV_SECTIONS = [
         description: "SPV ownership records, distributions and reporting",
         path: "/solutions/real-estate/",
         icon: Building2
+      },
+      {
+        heading: "Carbon credits",
+        description: "Registry serial mapping, retirement tracking and ESG reporting",
+        path: "/solutions/carbon-credits/",
+        icon: Leaf
       }
     ]
   },
@@ -110,6 +117,7 @@ const NAV_SECTIONS = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(null);
@@ -120,7 +128,13 @@ export default function Header() {
   const navRef = useRef(null);
   const hoverTimeoutRef = useRef(null);
 
-  // Close menus on route navigation or escape
+  // Close menus automatically on route navigation
+  useEffect(() => {
+    setActiveDropdown(null);
+    setIsMenuOpen(false);
+    setMobileDropdownOpen(null);
+  }, [pathname]);
+
   const closeAllMenus = () => {
     setActiveDropdown(null);
     setIsMenuOpen(false);
@@ -136,7 +150,7 @@ export default function Header() {
     };
 
     const handleClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
         setActiveDropdown(null);
       }
     };
@@ -183,7 +197,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Hover helpers with small debounce to prevent accidental closes
+  // Hover helpers with debounce to prevent accidental closes
   const handleMouseEnter = (label) => {
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
@@ -193,12 +207,19 @@ export default function Header() {
   };
 
   const handleMouseLeave = () => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
     hoverTimeoutRef.current = setTimeout(() => {
       setActiveDropdown(null);
-    }, 150);
+    }, 250);
   };
 
   const toggleDropdown = (label) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
     setActiveDropdown(prev => (prev === label ? null : label));
   };
 
@@ -279,25 +300,25 @@ export default function Header() {
                   {/* Desktop Dropdown Card */}
                   <AnimatePresence>
                     {isOpen && (
-                      <>
-                        {/* Bridge gap */}
-                        <div className="absolute top-full left-0 w-full h-3 bg-transparent" />
-
-                        <motion.div
-                          id={`desktop-menu-${section.id}`}
-                          role="menu"
-                          aria-label={`${section.label} menu`}
-                          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[360px] bg-[#0e0e0e] rounded-2xl overflow-hidden z-[101] shadow-2xl border border-white/10"
-                          initial={{ opacity: 0, y: 8 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 8 }}
-                          transition={{ duration: 0.18, ease: "easeOut" }}
-                        >
+                      <motion.div
+                        key={`desktop-menu-${section.id}`}
+                        id={`desktop-menu-${section.id}`}
+                        role="menu"
+                        aria-label={`${section.label} menu`}
+                        className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[360px] z-[101] pointer-events-auto"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        onMouseEnter={() => handleMouseEnter(section.label)}
+                        onMouseLeave={handleMouseLeave}
+                      >
+                        <div className="bg-[#0e0e0e] rounded-2xl overflow-hidden shadow-2xl border border-white/10 relative p-4 space-y-1">
                           {/* Ambient Glow */}
                           <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#15a36e]/25 blur-[60px] rounded-full pointer-events-none" />
                           <div className="absolute -bottom-12 -left-12 w-40 h-40 bg-[#15a36e]/20 blur-[60px] rounded-full pointer-events-none" />
 
-                          <div className="relative p-4 z-10 space-y-1">
+                          <div className="relative z-10 space-y-1">
                             <div className="px-3 pt-1 pb-2 border-b border-white/10 mb-2">
                               <span className="text-[11px] font-bold text-[#15a36e] uppercase tracking-wider">
                                 {section.label}
@@ -309,7 +330,6 @@ export default function Header() {
                                 key={item.path}
                                 href={item.path}
                                 role="menuitem"
-                                onClick={closeAllMenus}
                                 className="flex items-start gap-3.5 p-2.5 rounded-xl hover:bg-white/5 transition-all duration-200 group/item focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#15a36e]"
                               >
                                 <NavIcon icon={item.icon} />
@@ -324,8 +344,8 @@ export default function Header() {
                               </Link>
                             ))}
                           </div>
-                        </motion.div>
-                      </>
+                        </div>
+                      </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
@@ -479,7 +499,6 @@ export default function Header() {
                                   <Link
                                     key={subItem.path}
                                     href={subItem.path}
-                                    onClick={closeAllMenus}
                                     className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-white/5 text-gray-300 hover:text-white transition-colors group"
                                   >
                                     <div className="w-8 h-8 rounded-md bg-[#15a36e]/10 border border-[#15a36e]/20 flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:border-[#15a36e]/40">

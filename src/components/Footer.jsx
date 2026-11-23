@@ -54,6 +54,7 @@ const FOOTER_COLUMNS = [
     title: 'SOLUTIONS',
     links: [
       { label: 'Real estate', href: '/solutions/real-estate/' },
+      { label: 'Carbon credits', href: '/solutions/carbon-credits/' },
     ],
   },
   {

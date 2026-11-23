@@ -44,7 +44,7 @@ const TokenizeAssetsSection = () => {
       title: "Carbon Credits",
       description: "Digitized carbon instruments backed by verified standards—built for traceability and impact reporting.",
       image: maskcard3,
-      href: "/tokenization/"
+      href: "/solutions/carbon-credits/"
     },
     {
       id: 4,
